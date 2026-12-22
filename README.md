@@ -16,8 +16,7 @@ Compte de démo : `direction` / `demo1234`. Ajoutez `?vide` à l'adresse pour vo
 1. Passer le projet `caisse-ef66f` au forfait Blaze (obligatoire pour les Functions). Créer aussi une alerte de budget.
 2. Authentication : activer **Adresse e-mail/Mot de passe**. Dans Settings > User actions, décocher la création de compte par les utilisateurs.
 3. Firestore : créer la base en mode production, région `europe-west1`. La région ne peut plus être changée.
-4. Project settings > Your apps : ajouter une application Web.
-5. Sur votre ordinateur :
+4. Sur votre ordinateur :
 
         npm install -g firebase-tools
         npm install
@@ -30,7 +29,7 @@ Compte de démo : `direction` / `demo1234`. Ajoutez `?vide` à l'adresse pour vo
 
 ### 2. Cloudflare Pages
 - Commande : `npm run build`, dossier : `dist`, variable `NODE_VERSION` = `22`.
-- Variables : celles de `.env.example`.
+- Aucune variable Firebase à saisir : les valeurs publiques sont dans `.env.production`.
 
 ### 3. Premier compte
 Ouvrir `https://votre-adresse/#/installation`, saisir la clé, puis suivre les cinq étapes.

@@ -1,0 +1,7 @@
+{
+  "indexes": [
+    { "collectionGroup": "encaissements", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "entiteId", "order": "ASCENDING" }, { "fieldPath": "date", "order": "ASCENDING" }] },
+    { "collectionGroup": "decaissements", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "entiteId", "order": "ASCENDING" }, { "fieldPath": "date", "order": "ASCENDING" }] }
+  ],
+  "fieldOverrides": []
+}

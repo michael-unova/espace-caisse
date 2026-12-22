@@ -1,0 +1,41 @@
+rules_version = '2';
+// Lecture seulement : toutes les écritures passent par la fonction "api".
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function moi() { return get(/databases/$(database)/documents/utilisateurs/$(request.auth.uid)).data; }
+    function actif() { return request.auth != null && moi().actif == true && moi().doitChanger == false; }
+    function voit(partie) { return moi().acces != 'partiel' || moi().droits[partie] >= 1; }
+    function modifie(partie) { return moi().acces == 'complet' || (moi().acces == 'partiel' && moi().droits[partie] == 2); }
+    function entite(id) { return moi().toutesEntites == true || id in moi().entites; }
+
+    match /utilisateurs/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || (actif() && moi().acces == 'complet'));
+      allow list: if actif() && moi().acces == 'complet';
+    }
+    match /config/{d} { allow read: if actif(); }
+    match /entites/{d} { allow read: if actif(); }
+    match /formations/{d} { allow read: if actif(); }
+    match /classes/{d} { allow read: if actif(); }
+    match /sessions/{d} { allow read: if actif(); }
+    match /modes/{d} { allow read: if actif(); }
+    match /categories/{d} { allow read: if actif(); }
+
+    match /inscriptions/{d} {
+      allow read: if actif() && entite(resource.data.entiteId)
+        && (voit('etudiants') || voit('classes') || voit('badges') || voit('encaissements') || voit('impayes'));
+    }
+    // Un étudiant se lit un par un, jamais en liste : les listes utilisent les inscriptions.
+    match /etudiants/{d} { allow get: if actif() && voit('etudiants'); }
+    match /encaissements/{d} { allow read: if actif() && voit('encaissements') && entite(resource.data.entiteId); }
+    match /decaissements/{d} { allow read: if actif() && voit('decaissements') && entite(resource.data.entiteId); }
+    match /justificatifs/{d} { allow get: if actif() && voit('decaissements') && entite(resource.data.entiteId); }
+    match /caisses/{d} {
+      allow read: if actif() && entite(resource.data.entiteId) && (voit('soldes') || modifie('encaissements') || modifie('decaissements'));
+    }
+    match /transferts/{d} {
+      allow read: if actif() && voit('soldes') && (entite(resource.data.entiteId) || entite(resource.data.entiteVersId));
+    }
+    // compteurs, references, operations, journal : jamais lisibles depuis l'application.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

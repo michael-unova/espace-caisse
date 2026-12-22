@@ -64,7 +64,7 @@ function CorrigerRef({ a }: { a: { opId: string; action: string; donnees: Record
   return <div className="ac" style={{ margin: '6px 0' }}><input type="text" style={{ width: 200 }} aria-label="Référence corrigée" value={r} onChange={(x) => setR(x.target.value)} /><Bouton onClick={async () => { try { await s.envoyer(a.action, { ...a.donnees, reference: r }, { nom: a.nom, entiteId: a.entiteId, montant: a.montant, date: a.date }); s.retirerAttente(a.opId); } catch (x) { setE((x as Error).message); } }}>Renvoyer</Bouton>{e && <span className="r">{e}</span>}</div>;
 }
 
-const Attendre = ({ t }: { t: string }) => <div className="centre" style={{ background: '#fff' }}><div style={{ textAlign: 'center' }}><Logo t={84} anime /><div style={{ fontSize: 26, fontWeight: 600, marginTop: 14 }}>Espace Caisse</div><div className="g" role="status">{t}</div></div></div>;
+const Attendre = ({ t }: { t: string }) => <div className="centre"><div style={{ textAlign: 'center' }}><Logo t={84} anime /><div style={{ fontSize: 26, fontWeight: 600, marginTop: 14 }}>Espace Caisse</div><div className="g" role="status">{t}</div></div></div>;
 function Racine() {
   const [b, setB] = useState<Backend | null | undefined>(undefined), [uid, setUid] = useState<string | null | undefined>(undefined), [moi, setMoi] = useState<Utilisateur | null | undefined>(undefined), [hash, setHash] = useState(location.hash), [err, setErr] = useState(''), vu = useRef('');
   useEffect(() => { void creerBackend().then(setB, (e) => setErr((e as Error).message)); const f = () => setHash(location.hash); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);

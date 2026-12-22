@@ -9,7 +9,7 @@ export default defineConfig({
     workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], maximumFileSizeToCacheInBytes: 4_000_000 },
     manifest: {
       name: 'Espace Caisse', short_name: 'Espace Caisse', description: 'Gestion des inscriptions et des caisses', lang: 'fr',
-      display: 'standalone', start_url: '/', background_color: '#ffffff', theme_color: '#eceded',
+      display: 'standalone', start_url: '/', background_color: '#ffffff', theme_color: '#dfe9f4',
       icons: [{ src: '/icone-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icone-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
     },
   })],

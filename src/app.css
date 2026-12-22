@@ -71,6 +71,17 @@ dialog{border:1px solid #8d9296;padding:0;width:min(620px,calc(100vw - 24px));ma
 .deux{display:flex;width:297mm;height:209.5mm;overflow:hidden}.deux .recu+.recu{border-left:1px dashed #999}
 .a4{position:relative;width:210mm;height:296.5mm;overflow:hidden;background:#fff;break-after:page}.a4:last-child{break-after:auto}
 .imp-liste{padding:12mm;width:210mm;background:#fff}.imp-liste th{position:static}
+/* teinte bleu clair */
+:root{--trait:#a8bfd5;--trait2:#dce6f0;--fond:#e6eef7;--sel:#cfdfef;--gris:#525c66}
+main{background:#f6f9fc}.tete{background:#fff;border-bottom-color:#bfd1e2}
+.ents{background:#dfe9f4;border-right-color:#a8bfd5}.ents button.e{border-bottom-color:#c3d4e5}.ents button.e:hover{background:#d3e1ef}.ents button.e[aria-current=true]{background:#fff}.ents button.e.gr{border-bottom-color:#8ba8c4}
+.ong{background:#dfe9f4}.ong button:hover{background:#d3e1ef}.ong button[aria-current=page]{background:#fff}
+.etat{background:#dfe9f4;border-top-color:#a8bfd5}.etat>*{border-right-color:#c3d4e5}
+.chiffres{background:#fff;border-color:#a8bfd5}.chiffres>div{border-left-color:#c3d4e5}
+th{color:#2f4a64}.grille{background:#fff}.grille .pi,tr.tot td{border-top-color:#8ba8c4}tr.clic:hover td{background:#f1f6fb}
+.b,.seg button,input[type=text],input[type=password],input[type=date],input[type=search],input[type=tel],input[type=url],input[type=color],select{border-color:#9db3c8}.b.p{border-color:var(--bleu)}.b.d{border-color:var(--rouge)}.seg button[aria-pressed=true]{border-color:#6f8fae}
+fieldset,.dt,.dp{border-color:#bfd1e2}.dp{background:#f6f9fc}.recap{background:#edf3f9}.kv{border-bottom-color:#dce6f0}.photo{background:#fff}.apercu{background:#d3dfeb}.etape{background:#fff}.opt:not(.oui){background:#fff}
+.centre{background:#e6eef7}.recu tr.tot td{background:#f5f6f6}
 #impression{position:fixed;left:-20000px;top:0;visibility:hidden}
 @media print{html,body{height:auto}#app,dialog{display:none!important}#impression{position:static;visibility:visible}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:0s!important}.barre i{width:60%}}
